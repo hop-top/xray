@@ -18,4 +18,4 @@ permissions:
 
 jobs:
   verify:
-    uses: hop-top/.github/.github/workflows/verify-lockfile.yml@d493bd1f094e193ae836324cfe5ffc7773004997 # v0.19.0
+    uses: hop-top/.github/.github/workflows/verify-lockfile.yml@895393467cd6c819fb07a2ad88ca3e60e620be9a # v0.20.0
