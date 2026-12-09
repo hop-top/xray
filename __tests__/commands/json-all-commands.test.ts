@@ -22,7 +22,7 @@ const ENTRY = path.join(ROOT, 'dist', 'index.js');
  * - watch: a live session that logs status lines (and may write --graph-out);
  *   it prints no document on stdout, so there is no machine form to ask for.
  */
-const EXEMPT = new Set(['help', 'diagram', 'tui', 'completion bash', 'completion zsh', 'completion fish', 'completion powershell', 'watch']);
+const EXEMPT = new Set(['help', 'tui', 'completion bash', 'completion zsh', 'completion fish', 'completion powershell', 'watch']);
 
 const leaves = (cmd: Command, trail: string[] = []): Array<{ path: string; cmd: Command }> =>
   cmd.commands.length === 0

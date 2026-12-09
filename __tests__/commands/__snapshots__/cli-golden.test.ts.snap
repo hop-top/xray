@@ -633,6 +633,7 @@ FLAGS:
   --depth <n>          Maximum BFS depth from --anchor
   --max-nodes <n>      Maximum nodes to render (default: 60) (default: "60")
   -o, --output <file>  Write Mermaid output to file instead of stdout
+  --format <fmt>       Output format: text (default) or json
   -h, --help           Display help
 
 
@@ -4363,6 +4364,14 @@ exports[`cli golden: introspection spec 1`] = `
           "required": false,
           "default": null,
           "description": "Write Mermaid output to file instead of stdout"
+        },
+        {
+          "name": "--format",
+          "short": null,
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Output format: text (default) or json"
         }
       ],
       "subcommands": [],
