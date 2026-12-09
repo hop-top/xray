@@ -33,6 +33,8 @@ const VARIANTS: Record<string, string[]> = {
   '--no-fallback-ctags': ['--no-fallback-ctags'],
   '--share': ['--share'],
   '--preset': ['--preset', 'insights'],
+  // Files must match; the stdout report is checked in its own test below.
+  '--result': ['--result', 'json'],
 };
 
 /** Options only map declares. */
@@ -162,6 +164,23 @@ describe('map|graph --all-scopes forwards every CLI option', () => {
     expect(r.status).toBe(0);
     expect(filesOf('ts.json')).toEqual(['c.py']);
     expect(filesOf('go.json')).toEqual([]);
+  });
+
+  it('--result json reports every scope run on stdout', () => {
+    const p = project('result', {
+      ts: { paths: ['./src'], output: 'ts.json', format: 'json' },
+      go: { paths: ['./pkg'], output: 'go.json', format: 'json' },
+    });
+    const r = run(p, 'map', '--no-detect', '--all-scopes', '--result', 'json');
+    expect(r.status).toBe(0);
+    const doc = JSON.parse(r.stdout) as { runs: Array<{ scope: string; format: string; path: string; nodes: number }> };
+    expect(doc.runs.map((x) => x.scope).sort()).toEqual(['go', 'ts']);
+    for (const x of doc.runs) {
+      expect(x.format).toBe('json');
+      expect(path.basename(x.path)).toBe(`${x.scope}.json`);
+      expect(fs.existsSync(x.path)).toBe(true);
+      expect(x.nodes).toBe(JSON.parse(fs.readFileSync(x.path, 'utf8')).nodes.length);
+    }
   });
 
   it('CLI option beats the scope config in each scope', () => {
