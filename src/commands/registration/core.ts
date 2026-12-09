@@ -24,7 +24,7 @@ import { registerReviewCommand } from '../review';
 import { registerSkillsCommand } from '../skills';
 import { setCommandGroup, type HelpGroupId } from '../kit-cli';
 import { declareEffect } from '../side-effect';
-import { addResultFormat } from '../../lib/result-format';
+import { addResultFormat, addResultOption } from '../../lib/result-format';
 
 // Root help group per top-level command name; unlisted/hidden commands
 // fall into kit's default section.
@@ -65,9 +65,10 @@ const POSITIONAL_ROOTS = 'Root directories to analyze (same as --path; not combi
 export function registerCoreCommands(program: Command): void {
   // Primary map command (includes CFG/DFG flow via --flow or --with control-flow,data-flow).
   // Writes analysis output under `.xray/maps/` by default (or the file `-o` names).
-  declareEffect(addCommonOptions(program.command('map').argument('[paths...]', POSITIONAL_ROOTS))
+  // `--format` is the artifact's format here, so the report's format is `--result`.
+  declareEffect(addResultOption(addCommonOptions(program.command('map').argument('[paths...]', POSITIONAL_ROOTS))
     .option('--since <ref>', 'Focus ranking on files changed since <ref> (e.g. main, HEAD~1)')
-    .option('--changed', 'Focus ranking on staged and unstaged working-tree changes vs HEAD')
+    .option('--changed', 'Focus ranking on staged and unstaged working-tree changes vs HEAD'))
     .description('Generate structural codebase map (and optional CFG/DFG via --flow)')
     .action(handleGenerateCommand), 'write-local', 'conditional');
 

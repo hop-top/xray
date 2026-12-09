@@ -1235,6 +1235,7 @@ FLAGS:
                          HEAD~1)
   --changed              Focus ranking on staged and unstaged working-tree
                          changes vs HEAD
+  --result <fmt>         Result format: text (default) or json
   -h, --help             Display help
 
 
@@ -2203,6 +2204,7 @@ FLAGS:
                          HEAD~1)
   --changed              Focus ranking on staged and unstaged working-tree
                          changes vs HEAD
+  --result <fmt>         Result format: text (default) or json
   -h, --help             Display help
 
 "
@@ -3848,6 +3850,14 @@ exports[`cli golden: introspection spec 1`] = `
           "required": false,
           "default": null,
           "description": "Focus ranking on staged and unstaged working-tree changes vs HEAD"
+        },
+        {
+          "name": "--result",
+          "short": null,
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Result format: text (default) or json"
         }
       ],
       "subcommands": [],

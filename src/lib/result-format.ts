@@ -38,15 +38,39 @@ export function addResultFormat<C extends Command>(
   return cmd;
 }
 
-/** The format `cmd` was given: text unless `--format json`; anything else is a usage error. */
-export function resultFormat(cmd: Command): ResultFormat {
-  const raw = cmd.opts().format;
+/**
+ * Validate a result-format value given as `flag`: text when unset, otherwise
+ * text or json (case-insensitive); anything else is a usage error.
+ */
+export function parseResultFormat(raw: unknown, flag = '--format'): ResultFormat {
   if (raw === undefined) return 'text';
   const fmt = String(raw).toLowerCase();
   if (!(RESULT_FORMATS as readonly string[]).includes(fmt)) {
-    throw new UsageError(`invalid --format '${raw}' (expected one of: ${RESULT_FORMATS.join(', ')})`);
+    throw new UsageError(`invalid ${flag} '${raw}' (expected one of: ${RESULT_FORMATS.join(', ')})`);
   }
   return fmt as ResultFormat;
+}
+
+/**
+ * `--result text|json` for a command whose own `--format` already names its
+ * artifact (`map`): the report format gets a flag of its own. Returns `cmd`.
+ */
+export function addResultOption<C extends Command>(
+  cmd: C,
+  description = 'Result format: text (default) or json'
+): C {
+  cmd.option('--result <fmt>', description);
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { bindFlag } = require('@hop-top/kit/completion') as typeof KitCompletion;
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { staticValues } = require('@hop-top/kit/completion-values') as typeof KitValues;
+  bindFlag(cmd, 'result', staticValues(...RESULT_FORMATS));
+  return cmd;
+}
+
+/** The format `cmd` was given: text unless `--format json`; anything else is a usage error. */
+export function resultFormat(cmd: Command): ResultFormat {
+  return parseResultFormat(cmd.opts().format);
 }
 
 /** Fail fast on a bad `--format`, before the command does any work. */

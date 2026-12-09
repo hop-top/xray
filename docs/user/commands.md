@@ -55,7 +55,28 @@ xray map --anchor src/main.ts --with vars --with incs --with cost
 
 # Multiple paths with depth limit
 xray map --path ./src --path ./lib --depth 3 --output analysis.txt
+
+# Machine-readable report of what was written
+xray map --format json --output graph.json --result json
 ```
+
+`--format` picks the format of the file `map` writes (`txt`, `json`, `csv`,
+`xml`). `--result text|json` picks the format of the command's own report
+(`map` uses `--result` where other commands use `--format`, because here
+`--format` already names the artifact). The default, `text`, keeps stdout
+empty and logs `Graph written to ...` on stderr. With `--result json`
+stdout holds one document and nothing else:
+
+```json
+{ "format": "json", "path": "/abs/graph.json", "nodes": 3, "edges": 1 }
+```
+
+`path` is one file; `paths` lists several (csv writes `<out>.nodes.csv` and
+`<out>.edges.csv`; chunked text writes one file per chunk). `nodes` and
+`edges` appear for the graph formats (`json`, `csv`, `xml`). With
+`--all-scopes` the document is `{ "runs": [ ... ] }`, one entry per scope
+(each with its `scope`). `--result json` with `-o -` is a usage error (exit
+2): both write to stdout.
 
 ### `xray explore`
 
@@ -946,7 +967,7 @@ xray skill show <slug> [-p <dir>] [--format text|json]
 | `-l, --limit <number>` | Token limit for output | 4096 |
 
 **Output File Behavior:**
-- **No output specified**: Writes under `$PWD/.xray/maps/` (or `$PWD/.xray/graphs/` for `graph`): text chunks `.xray/maps/map_*.md`; `--no-chunk` text `.xray/maps/map.txt`; `--format json` `.xray/maps/map.json`; `--format xml` `.xray/maps/map.xml`; `--format csv` `.xray/maps/map.nodes.csv` + `.xray/maps/map.edges.csv` (and `graph` uses `.xray/graphs/graph*`; use `xray diagram` for Mermaid `.mmd`).
+- **No output specified**: Writes under `$PWD/.xray/maps/`: text chunks `.xray/maps/map_*.md`; `--no-chunk` text `.xray/maps/map.txt`; `--format json` `.xray/maps/map.json`; `--format xml` `.xray/maps/map.xml`; `--format csv` `.xray/maps/map.nodes.csv` + `.xray/maps/map.edges.csv` (use `xray diagram` for Mermaid `.mmd`).
 - **Output with dot prefix** (e.g., `.myoutput`): Used as-is, no extension added
 - **Output with extension** (e.g., `analysis.txt`): Used as-is
 - **Output without extension** (e.g., `mymap`): Auto-appends format extension
