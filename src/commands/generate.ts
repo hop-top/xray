@@ -9,6 +9,7 @@ import { reportFailure } from '../lib/error/report';
 import { loadConfig, mergeConfig, type ConfineOptions, getScopes, getScope, mergeScopeWithBase, validateScanRoots, resolveContextRoots } from '../lib/config';
 import { CodedError, FileWriteError, NotFoundError, UsageError } from '../lib/error/types';
 import { resolveFormatFlags } from '../lib/output-format';
+import { parseResultFormat } from '../lib/result-format';
 import { GraphSerializer } from '../lib/graph/serializer';
 import { deriveRootLabels, mergeSerializedGraphs } from '../lib/graph/merge';
 import { Ranker } from '../lib/graph/ranker';
@@ -523,13 +524,23 @@ const plannedWrites = (
   return effects;
 };
 
+/** What one `map` run wrote: the artifact format, its files, and graph counts when in hand. */
+export interface MapRunReport {
+  format: 'txt' | 'csv' | 'xml' | 'json';
+  paths: string[];
+  nodes?: number;
+  edges?: number;
+  scope?: string;
+}
+
 // Helper function to run a single xray generation. With `plan`, nothing is
 // analyzed or written: the files a real run would write are appended to it.
 export const runSingleXray = async (
   mergedOptions: any,
   scopeName?: string,
   configPath: string | undefined = mergedOptions.config,
-  plan?: Effect[]
+  plan?: Effect[],
+  reports?: MapRunReport[]
 ) => {
   validateRunRoots(mergedOptions, configPath);
 
@@ -545,6 +556,9 @@ export const runSingleXray = async (
   assertFlowFormat(mergedOptions, format);
 
   const toStdout = mergedOptions.output === STDOUT;
+  if (toStdout && reports) {
+    throw new UsageError('--result json and -o - both write to stdout: give -o a path or drop --result json');
+  }
   if (toStdout) {
     if (format === 'csv') {
       throw new UsageError('--format csv writes two tables and cannot go to stdout: give -o a path');
@@ -635,6 +649,7 @@ export const runSingleXray = async (
     const { graph: merged, shareInputs } = await buildGraphForRoots(mergedOptions, configPath, { format, cache: !shareRequested });
     const written = writeGraphOutput(merged, format, outputPath!);
     for (const f of written) Logger.success(`Graph written to ${f}`);
+    reports?.push({ format, paths: written, nodes: merged.nodes.length, edges: merged.edges.length, scope: scopeName });
 
     if (shareRequested) {
       shareInputs.forEach(({ currentPath, rankedNodes, graph }, i) => {
@@ -713,6 +728,7 @@ export const runSingleXray = async (
           throw new FileWriteError(chunkPath, err);
         }
       }
+      reports?.push({ format, paths: [...chunks.keys()], scope: scopeName });
       Logger.success(`Analysis written to ${filesWritten} chunk files`);
       Logger.info(`Root chunk: ${rootChunk}`);
       Logger.info(`Total chunks: ${metadata.length}`);
@@ -828,6 +844,7 @@ export const runSingleXray = async (
         }
       }
 
+      reports?.push({ format, paths: [...chunks.keys()], scope: scopeName });
       Logger.success(`Analysis written to ${filesWritten} chunk files`);
       Logger.info(`Root chunk: ${rootChunk}`);
       Logger.info(`Total chunks: ${metadata.length}`);
@@ -955,6 +972,7 @@ export const runSingleXray = async (
     } else {
       try {
         writeFileEnsuringDir(outputPath!, finalOutput);
+        reports?.push({ format, paths: [outputPath!], scope: scopeName });
         Logger.success(`Analysis written to ${outputPath}`);
       } catch (err: any) {
         throw new FileWriteError(outputPath!, err);
@@ -1140,6 +1158,22 @@ export const handleGenerateCommand = async (
   return handleGenerateAction(options, cmd && previewing(cmd) ? cmd : undefined);
 };
 
+/**
+ * `--result json`: one document on stdout. One run: its report flat
+ * (`path` for one file, `paths` for several). Several runs (`--all-scopes`):
+ * `{ runs: [...] }`, each carrying its `scope`.
+ */
+const emitMapReports = (reports: MapRunReport[]): void => {
+  const doc = (r: MapRunReport) => ({
+    ...(r.scope ? { scope: r.scope } : {}),
+    format: r.format,
+    ...(r.paths.length === 1 ? { path: r.paths[0] } : { paths: r.paths }),
+    ...(r.nodes !== undefined ? { nodes: r.nodes, edges: r.edges } : {}),
+  });
+  const result = reports.length === 1 ? doc(reports[0]) : { runs: reports.map(doc) };
+  process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+};
+
 // Shared action handler for all generation commands
 export const handleGenerateAction = async (options: CommonAnalysisOptions, previewOf?: Command) => {
   const plan: Effect[] | undefined = previewOf ? [] : undefined;
@@ -1147,6 +1181,8 @@ export const handleGenerateAction = async (options: CommonAnalysisOptions, previ
     // Resolve --format / legacy flags first: a conflict is a usage error
     // that must surface before any config loading or analysis.
     const resolvedFormat = resolveFormatFlags(options);
+    const reports: MapRunReport[] | undefined =
+      parseResultFormat(options.result, '--result') === 'json' ? [] : undefined;
     const normalizedOptions = {
       ...normalizeExtensionOptions(options),
       outputFormat: resolvedFormat.format,
@@ -1177,16 +1213,18 @@ export const handleGenerateAction = async (options: CommonAnalysisOptions, previ
       Logger.info(`Running ${runs.length} scopes: ${runs.map((r) => r.scopeName).join(', ')}`);
 
       for (const { scopeName, mergedOptions } of runs) {
-        await runSingleXray(mergedOptions, scopeName, normalizedOptions.config, plan);
+        await runSingleXray(mergedOptions, scopeName, normalizedOptions.config, plan, reports);
       }
 
+      if (reports && !previewOf) emitMapReports(reports);
       if (previewOf) emitPlan(previewOf, plan!, {}, resolvedFormat.format === 'json' ? 'json' : 'text');
       return;
     }
 
     // --scope, or the regular flow (config + --lens + CLI options)
     const { mergedOptions, scopeName } = resolveRunOptions(normalizedOptions, config);
-    await runSingleXray(mergedOptions, scopeName, normalizedOptions.config, plan);
+    await runSingleXray(mergedOptions, scopeName, normalizedOptions.config, plan, reports);
+    if (reports && !previewOf) emitMapReports(reports);
     if (previewOf) emitPlan(previewOf, plan!, {}, resolvedFormat.format === 'json' ? 'json' : 'text');
 
   } catch (error) {

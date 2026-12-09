@@ -61,6 +61,9 @@ export interface CommonAnalysisOptions extends BaseCommandOptions {
   /** Output file path */
   output?: string;
 
+  /** Report format: text (default) or json (one document on stdout) */
+  result?: string;
+
   /** Internal output kind for default path resolution ('map' | 'graph') */
   outputKind?: 'map' | 'graph';
 
