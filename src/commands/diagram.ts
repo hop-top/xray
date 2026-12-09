@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { Command } from 'commander';
 import { UsageError } from '../lib/error/types';
+import { addResultFormat, assertResultFormat, emitResult } from '../lib/result-format';
 import { loadConfig } from '../lib/config';
 import { cluster } from '../lib/graph/cluster';
 import { GraphSerializer } from '../lib/graph/serializer';
@@ -24,6 +25,7 @@ export interface DiagramCommandOptions extends GraphSourceOptions {
   depth?: string;
   maxNodes?: string;
   output?: string;
+  format?: string;
 }
 
 function parseOptionalPositiveInt(raw: string | undefined, flag: string): number | undefined {
@@ -56,8 +58,10 @@ function parseView(raw: string | undefined): MermaidView {
 
 export async function handleDiagramAction(
   paths: string[] | undefined,
-  options: DiagramCommandOptions
+  options: DiagramCommandOptions,
+  command?: Command
 ): Promise<void> {
+  if (command) assertResultFormat(command);
   const view = parseView(options.view);
   const maxNodes = parseOptionalPositiveInt(options.maxNodes, '--max-nodes') ?? 60;
   const depth = parseOptionalNonNegativeInt(options.depth, '--depth');
@@ -138,15 +142,24 @@ export async function handleDiagramAction(
     });
   }
 
+  // Mermaid is the artifact. Text prints it bare (or names the file);
+  // json returns one document: the diagram, or the file it went to.
+  const report = (result: Record<string, unknown>, text: () => void): void =>
+    command ? emitResult(command, result, text) : text();
+
   if (options.output) {
     const outFile = resolvePath(options.output)!;
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, output, 'utf-8');
-    Logger.success(`Mermaid diagram written to ${outFile}`);
+    report({ format: 'mermaid', view, path: outFile }, () => {
+      Logger.success(`Mermaid diagram written to ${outFile}`);
+    });
     return;
   }
 
-  process.stdout.write(output);
+  report({ format: 'mermaid', view, diagram: output }, () => {
+    process.stdout.write(output);
+  });
 }
 
 export function registerDiagramCommand(program: Command): Command {
@@ -161,8 +174,9 @@ export function registerDiagramCommand(program: Command): Command {
     .option('--symbol <pattern>', 'Match function/class name (prefix ! to negate) (repeatable)', (value: string, prev: string[] = []) => prev.concat([value]), [])
     .option('--depth <n>', 'Maximum BFS depth from --anchor')
     .option('--max-nodes <n>', 'Maximum nodes to render (default: 60)', '60')
-    .option('-o, --output <file>', 'Write Mermaid output to file instead of stdout')
-    .action(handleDiagramAction);
+    .option('-o, --output <file>', 'Write Mermaid output to file instead of stdout');
+  addResultFormat(cmd);
+  cmd.action(handleDiagramAction);
 
   bindFlag(cmd, 'view', staticValues('architecture', 'calls', 'cfg', 'dfg'));
   return declareEffect(cmd, 'read', 'yes');

@@ -835,7 +835,7 @@ xray handbook [path] [-p <dir>] [-o <dir>] [--llm] [--delta] [--max-tokens <n>] 
 Export deterministic Mermaid architecture, call, CFG, or DFG diagrams.
 
 ```bash
-xray diagram [paths...] [--view architecture|calls|cfg|dfg] [--anchor <target>] [--symbol <pattern>] [--depth <n>] [--max-nodes <n>] [-o <file>]
+xray diagram [paths...] [--view architecture|calls|cfg|dfg] [--anchor <target>] [--symbol <pattern>] [--depth <n>] [--max-nodes <n>] [-o <file>] [--format text|json]
 ```
 
 | Flag | Description |
@@ -850,6 +850,7 @@ xray diagram [paths...] [--view architecture|calls|cfg|dfg] [--anchor <target>] 
 | `--depth <n>` | Maximum BFS depth from `--anchor` |
 | `--max-nodes <n>` | Maximum nodes to render (default: `60`) |
 | `-o, --output <file>` | Write Mermaid output to file instead of stdout |
+| `--format <fmt>` | `text` (default: bare Mermaid on stdout) or `json` (`{"format":"mermaid","view":...,"diagram":...}`; with `-o`, `"path"` replaces `"diagram"`) |
 
 ### `xray ask`
 
@@ -1175,7 +1176,7 @@ Codes follow `@hop-top/kit`. `xray spec` lists, per command, the codes it can pr
 
 ### Errors as JSON
 
-Every command accepts `--format json` (except `help`, `diagram`, `tui`, `watch`, and `completion`,
+Every command accepts `--format json` (except `help`, `tui`, `watch`, and `completion`,
 whose output is non-JSON by nature), also written `--format=json`. A succeeding command then prints one JSON document
 on stdout (state-changing commands: a small result object such as
 `{"alias":"x","target":"a b","action":"created"}`), and a failing command
