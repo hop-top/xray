@@ -8,7 +8,7 @@
 # bindings corrupt when multiple grammars load in one process (~13 tests fail).
 # See test-sequential.sh for details.
 #
-# USE: 'npm test' for reliable results, this script for coverage reports.
+# USE: 'pnpm test' for reliable results, this script for coverage reports.
 #
 ################################################################################
 
@@ -24,7 +24,7 @@ echo ""
 echo "⚠️  Some tests will fail due to tree-sitter single-process limitation."
 echo ""
 
-NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${XRAY_TEST_MAX_OLD_SPACE_MB:-4096}" npx jest --coverage --maxWorkers=1
+NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${XRAY_TEST_MAX_OLD_SPACE_MB:-4096}" pnpm exec jest --coverage --maxWorkers=1
 
 echo ""
 echo "Coverage report completed."

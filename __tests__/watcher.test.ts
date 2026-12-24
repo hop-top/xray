@@ -166,7 +166,7 @@ describe('WorkspaceWatcher and xray watch', () => {
   test('CLI xray watch --once and SIGTERM clean shutdown', async () => {
     const cliEntry = path.resolve(__dirname, '../dist/index.js');
     if (!fs.existsSync(cliEntry)) {
-      throw new Error('dist/index.js not found; run npm run build first');
+      throw new Error('dist/index.js not found; run pnpm run build first');
     }
     const graphOut = path.join(repo, '.xray', 'cli-graph.json');
     const env: NodeJS.ProcessEnv = {

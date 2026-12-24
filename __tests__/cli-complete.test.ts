@@ -13,7 +13,7 @@ const runCli = (args: string, cwd?: string) =>
 describe('CLI E2E - Complete Command Coverage', () => {
     beforeAll(() => {
         if (!fs.existsSync(CLI_PATH)) {
-            execSync('npm run build', { stdio: 'inherit' });
+            execSync('pnpm run build', { stdio: 'inherit' });
         }
     });
 

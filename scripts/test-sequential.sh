@@ -89,11 +89,11 @@ if [ -n "${XRAY_TEST_SHARD:-}" ]; then
   fi
 fi
 
-# Invoke local jest binary directly to avoid ~0.7s per-suite npx wrapper overhead.
+# Invoke local jest binary directly to avoid per-suite package-manager wrapper overhead.
 if [ -x "./node_modules/.bin/jest" ]; then
   JEST_CMD=("./node_modules/.bin/jest")
 else
-  JEST_CMD=(npx jest)
+  JEST_CMD=(pnpm exec jest)
 fi
 
 work_dir=$(mktemp -d "${TMPDIR:-/tmp}/xray-test.XXXXXX") || exit 1

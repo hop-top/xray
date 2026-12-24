@@ -45,7 +45,7 @@ describe('strategy remove never deletes built-in strategies', () => {
 
   beforeAll(() => {
     if (!fs.existsSync(path.join(ROOT, 'dist/index.js'))) {
-      throw new Error('dist missing: run `npm run build` first');
+      throw new Error('dist missing: run `pnpm run build` first');
     }
     base = fs.mkdtempSync(path.join(os.tmpdir(), 'xray-remove-builtin-'));
     const copy = path.join(base, 'copy');

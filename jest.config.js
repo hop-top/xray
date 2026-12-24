@@ -3,7 +3,7 @@ module.exports = {
     preset: 'ts-jest',
     // Transpile-only (tsconfig.jest.json sets isolatedModules): ~2.5x less RSS
     // and faster cold start per suite process. Types are gated by
-    // `npm run build` (src) and `npm run typecheck:tests` (tests).
+    // `pnpm run build` (src) and `pnpm run typecheck:tests` (tests).
     transform: {
         '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.jest.json' }],
         // commander >=15 ships ESM-only; Jest's CJS runtime cannot load it
@@ -19,7 +19,7 @@ module.exports = {
     transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?commander[@/])'],
     testEnvironment: 'node',
     // Off by default: instrumenting every file inflates memory for bare `jest`.
-    // Use `npm run test:coverage` for coverage.
+    // Use `pnpm run test:coverage` for coverage.
     collectCoverage: false,
     coverageDirectory: 'coverage',
     coverageReporters: ['text', 'lcov'],

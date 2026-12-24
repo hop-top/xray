@@ -6,7 +6,7 @@
  * 2. Overhead with/without listeners
  * 3. Large codebase performance (1000+ files)
  *
- * Run with: npx tsx benchmarks/event-performance.ts
+ * Run with: pnpm dlx tsx benchmarks/event-performance.ts
  */
 
 import { AsyncEventEmitter } from '../src/lib/events/async-emitter';
