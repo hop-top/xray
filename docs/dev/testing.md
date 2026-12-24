@@ -3,13 +3,13 @@
 ## Running
 
 ```bash
-npm test                      # every suite, one process each (recommended)
-npm test -- <file-or-pattern> # subset, same guard rails
-npm run test:coverage         # single process, coverage on (some tree-sitter failures expected)
-npm run test:parallel         # plain jest, no guard rails (CI only)
+pnpm test                      # every suite, one process each (recommended)
+pnpm test <file-or-pattern> # subset, same guard rails
+pnpm run test:coverage         # single process, coverage on (some tree-sitter failures expected)
+pnpm run test:parallel         # plain jest, no guard rails (CI only)
 ```
 
-`npm run build` / `tsc` is the type gate; the test run only transpiles (see
+`pnpm run build` / `tsc` is the type gate; the test run only transpiles (see
 "ts-jest" below).
 
 ## Why one process per suite
@@ -24,7 +24,7 @@ and the runner owns process hygiene, because nothing else will.
 
 | Guard | Behavior |
 |-------|----------|
-| Machine-wide lock | `${TMPDIR}/xray-test.lock` (atomic `mkdir`, holder PID inside). A second `npm test` from any worktree waits with a visible message instead of stacking. Stale locks (dead PID) are reclaimed. |
+| Machine-wide lock | `${TMPDIR}/xray-test.lock` (atomic `mkdir`, holder PID inside). A second `pnpm test` from any worktree waits with a visible message instead of stacking. Stale locks (dead PID) are reclaimed. |
 | Process group per suite | Each suite starts in its own session (`setsid`), tagged `XRAY_TEST_RUN_ID=<id>` in its env. |
 | Reap after each suite | Pass, fail, or timeout: whole group TERM, short grace, KILL. |
 | Leaks fail the run | Survivors found after a suite exits are killed **and** the run exits non-zero naming the suite and the processes. Fix the test; the runner does not hide it. |
@@ -60,7 +60,7 @@ harmless by definition.
 
 The runner is portable: peak RSS comes from GNU `time -v` (BSD `-l` on macOS),
 `ps -axeww` and `setsid` work as-is, and the memory-pressure wait is macOS-only.
-CI (`.github/workflows/ci.yml`, job `test`) runs `npm test` across 2 balanced
+CI (`.github/workflows/ci.yml`, job `test`) runs `pnpm test` across 2 balanced
 shards (`XRAY_TEST_SHARD=1/2`, `2/2`, `XRAY_TEST_JOBS=4`, `XRAY_TEST_NO_LOCK=1`)
 on ubuntu-latest (x64) for Node 26 and 22 plus ubuntu-24.04-arm (arm64) on
 Node 22, and uploads the log on failure. Each job installs Go, bubblewrap (plus
@@ -80,7 +80,7 @@ strategy is not detected.
 
 To reproduce locally on a Linux container: use Ubuntu 24.04 with Node, Go, `git`, `perl`,
 `procps`, `time`, `bubblewrap`; copy the tree (not host `node_modules`), then
-`npm ci && npm run build && XRAY_TEST_NO_LOCK=1 npm test`. Docker masks
+`pnpm install --frozen-lockfile && pnpm run build && XRAY_TEST_NO_LOCK=1 pnpm test`. Docker masks
 `/proc`, so the bwrap suites need `--security-opt systempaths=unconfined`
 (plus `seccomp=unconfined`, `apparmor=unconfined`) and `--init` (otherwise the runner reports reaped bwrap children as `<defunct>` leaks). That is a container limit, not
 product behavior.
@@ -105,6 +105,6 @@ from APFS on all three.
 See `jest.config.js`. Suites are transpiled only (`tsconfig.jest.json` sets
 `isolatedModules`): peak RSS per suite process drops from ~500MB to ~200MB and
 cold start roughly halves. Type errors no longer fail a suite, so the gates are
-`npm run build` (src) and `npm run typecheck:tests` (tests). Coverage is off
-so a bare `jest` does not instrument every file; `npm run test:coverage`
+`pnpm run build` (src) and `pnpm run typecheck:tests` (tests). Coverage is off
+so a bare `jest` does not instrument every file; `pnpm run test:coverage`
 turns it on.

@@ -33,7 +33,7 @@ Before contributing, please:
 ### Prerequisites
 
 - Node.js 22.12+
-- npm or yarn
+- pnpm (version pinned by `packageManager` in `package.json`)
 - C++ build tools (for tree-sitter compilation)
   - **macOS**: Xcode Command Line Tools (\`xcode-select --install\`)
   - **Linux**: build-essential (\`sudo apt-get install build-essential\`)
@@ -47,16 +47,16 @@ git clone https://github.com/YOUR-USERNAME/xray.git
 cd xray
 
 # Install dependencies
-npm ci
+pnpm install --frozen-lockfile
 
 # Enable the pre-commit hook (once per clone)
-npm run hooks
+pnpm run hooks
 
 # Build the project
-npm run build
+pnpm run build
 
 # Link for local development
-npm link
+pnpm add -g .
 
 # Verify installation
 xray --version
@@ -66,22 +66,22 @@ xray --version
 
 \`\`\`bash
 # Build TypeScript to JavaScript
-npm run build
+pnpm run build
 
 # Run in development mode (with ts-node)
-npm run dev
+pnpm run dev
 
 # Run tests
-npm test
+pnpm test
 
 # Run tests with coverage
-npm test:coverage
+pnpm run test:coverage
 
 # Run specific test file
-npm test -- tests/cli.test.ts
+pnpm test tests/cli.test.ts
 
 # Watch mode for development
-npm test -- --watch
+pnpm test --watch
 \`\`\`
 
 ## Project Structure
@@ -128,8 +128,8 @@ git checkout -b feature/your-feature-name
 ### 3. Test Your Changes
 
 \`\`\`bash
-npm test
-npm run build
+pnpm test
+pnpm run build
 \`\`\`
 
 ## Testing

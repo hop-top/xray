@@ -254,7 +254,7 @@ Telemetry must be explicitly enabled via:
 ### Run Tests
 
 ```bash
-npm test -- __tests__/lib/telemetry.test.ts
+pnpm test __tests__/lib/telemetry.test.ts
 ```
 
 All tests pass ✅
@@ -432,10 +432,10 @@ docs/dev/telemetry.md                      - This developer documentation
 
 ```bash
 # Core telemetry tests
-npm test -- __tests__/lib/telemetry.test.ts
+pnpm test __tests__/lib/telemetry.test.ts
 
 # Consent flow tests
-npm test -- __tests__/lib/telemetry-consent.test.ts
+pnpm test __tests__/lib/telemetry-consent.test.ts
 ```
 
 **Coverage:**
@@ -461,7 +461,7 @@ npm test -- __tests__/lib/telemetry-consent.test.ts
 ### Build Verification
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 Ensures TypeScript compilation succeeds with all telemetry code.
@@ -469,7 +469,7 @@ Ensures TypeScript compilation succeeds with all telemetry code.
 ### Type Checking
 
 ```bash
-npx tsc --noEmit
+pnpm exec tsc --noEmit
 ```
 
 Validates all type annotations and interfaces.

@@ -17,7 +17,7 @@ preset file registers `ts-node` (a dev dependency) before requiring them.
 
 ```bash
 git clone <repo> && cd xray
-npm ci && npm run build
+pnpm install --frozen-lockfile && pnpm run build
 ```
 
 Save this as `examples-preset.js` in the project you want to analyze

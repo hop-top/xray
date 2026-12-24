@@ -79,7 +79,7 @@ xray map --path ./src
 - [ ] My changes generate no new warnings
 - [ ] I have added tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
-- [ ] I have run `npm run build` successfully
+- [ ] I have run `pnpm run build` successfully
 - [ ] I have followed the [conventional commit](https://www.conventionalcommits.org/) format in my commit messages
 
 ## Breaking Changes

@@ -462,8 +462,8 @@ describe('ChunkedRenderer', () => {
 
 **Running Tests:**
 ```bash
-npm test -- chunked-renderer
-npm run test:coverage
+pnpm test chunked-renderer
+pnpm run test:coverage
 ```
 
 ## Future Enhancements

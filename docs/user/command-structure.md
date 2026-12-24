@@ -383,7 +383,7 @@ fi
 ```bash
 npm install -g @hop-top/xray
 # or
-npm link  # if installed from source
+pnpm add -g .  # if installed from source
 ```
 
 ### Strategy Not Available
