@@ -1,6 +1,7 @@
 {
   "name": "@hop-top/xray",
   "version": "0.1.0-rc.0",
+  "packageManager": "pnpm@12.10.1",
   "description": "X-ray your codebase - Generate AST, CFG, and DFG visualizations",
   "main": "dist/index.js",
   "exports": {
@@ -68,7 +69,7 @@
     "test:parallel": "jest",
     "typecheck:tests": "tsc -p tsconfig.tests.json",
     "test:coverage": "./scripts/test-coverage.sh",
-    "prepublishOnly": "npm run build && npm test",
+    "prepublishOnly": "pnpm run build && pnpm test",
     "strategy:detect": "node dist/index.js strategy detect",
     "hooks": "husky"
   },

@@ -109,7 +109,7 @@ describe('strategy install E2E', () => {
 
   beforeAll(async () => {
     if (!fs.existsSync(path.join(__dirname, '../dist/index.js'))) {
-      throw new Error('dist missing: run `npm run build` first');
+      throw new Error('dist missing: run `pnpm run build` first');
     }
     base = fs.mkdtempSync(path.join(os.tmpdir(), 'xray-install-test-'));
     fx = path.join(base, 'fx');

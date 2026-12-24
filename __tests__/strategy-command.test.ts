@@ -10,7 +10,7 @@ describe('Strategy Command E2E', () => {
 
   beforeAll(() => {
     if (!fs.existsSync(CLI_PATH)) {
-      execSync('npm run build', { stdio: 'inherit' });
+      execSync('pnpm run build', { stdio: 'inherit' });
     }
   });
 

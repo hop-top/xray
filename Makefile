@@ -3,28 +3,28 @@
 all: build
 
 build:
-	npm run build
+	pnpm run build
 
 dev:
-	npm run dev
+	pnpm run dev
 
 test:
-	npm test
+	pnpm test
 
 test-parallel:
-	npm run test:parallel
+	pnpm run test:parallel
 
 test-coverage:
-	npm run test:coverage
+	pnpm run test:coverage
 
 check: test
 
 setup:
-	npm install
+	pnpm install
 
 # Lockfile-exact install (clean node_modules), for CI / reproducible setups.
 setup-ci:
-	npm ci
+	pnpm install --frozen-lockfile
 
 clean:
 	rm -rf dist coverage

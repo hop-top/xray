@@ -62,9 +62,9 @@ describe('PackageManager Strategy Integration', () => {
       const pkgJsonPath = path.join(projectRoot, 'package.json');
       const metadata = await strategy.analyze(pkgJsonPath, context);
 
-      expect(metadata.tags).toContain('package-manager:npm');
+      expect(metadata.tags).toContain('package-manager:pnpm');
       expect(metadata.tags).toContain('dependencies');
-      expect(metadata.metadata?.packageManager).toBe('npm');
+      expect(metadata.metadata?.packageManager).toBe('pnpm');
       expect(metadata.metadata?.packageName).toBe('@hop-top/xray');
       expect(metadata.metadata?.dependencies).toBeDefined();
       expect(metadata.metadata?.devDependencies).toBeDefined();

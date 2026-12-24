@@ -82,14 +82,16 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name }}
           persist-credentials: false
 
+      - uses: pnpm/action-setup@v6.1.0
+
       - uses: actions/setup-node@v4.4.0
         with:
           node-version: '22'
-          cache: npm
+          cache: pnpm
 
-      - run: npm ci --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - run: npm run build
+      - run: pnpm run build
 
       - name: Check tag matches package.json
         env:

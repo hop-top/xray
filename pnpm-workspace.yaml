@@ -1,0 +1,29 @@
+# The grammars' tree-sitter peer ranges lag the version in use; package.json
+# `overrides` does the same for a plain npm install.
+overrides:
+  tree-sitter: ^0.25.1
+
+# dependencies whose install scripts may run; the other tree-sitter grammars ship
+# prebuilt binaries
+allowBuilds:
+  better-sqlite3: true
+  tree-sitter-kotlin: true
+  tree-sitter: false
+  tree-sitter-bash: false
+  tree-sitter-c: false
+  tree-sitter-c-sharp: false
+  tree-sitter-cli: false
+  tree-sitter-cpp: false
+  tree-sitter-elixir: false
+  tree-sitter-go: false
+  tree-sitter-haskell: false
+  tree-sitter-java: false
+  tree-sitter-javascript: false
+  tree-sitter-php: false
+  tree-sitter-python: false
+  tree-sitter-ruby: false
+  tree-sitter-rust: false
+  tree-sitter-scala: false
+  tree-sitter-swift: false
+  tree-sitter-typescript: false
+  unrs-resolver: false
