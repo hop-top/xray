@@ -481,19 +481,19 @@ xray language add go typescript   # choose your language packs
 ```bash
 git clone https://github.com/hop-top/xray.git
 cd xray
-npm ci
-npm run build
-npm link
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm add -g .
 ```
 
 **Requirements:**
 - Node.js 22.12+
-- Plain `npm ci`, no flags (`package.json` `overrides` reconciles the grammars' stale `tree-sitter` peer ranges)
+- Plain `pnpm install`, no flags (`pnpm-workspace.yaml` `overrides` reconciles the grammars' stale `tree-sitter` peer ranges)
 - Grammars ship prebuilt native binaries for common platforms; C++ build tools (build-essential on Linux, Xcode on macOS) are only needed where no prebuild matches
 
 **Troubleshooting:**
 ```bash
-CXXFLAGS="-std=c++20" npm install
+CXXFLAGS="-std=c++20" pnpm install
 ```
 
 [Full installation guide →](docs/user/getting-started.md)

@@ -423,7 +423,7 @@ Deep merge strategy:
 
 ### 1. Adding New Languages
 
-1. Add tree-sitter parser dependency: `npm install tree-sitter-<language>`
+1. Add tree-sitter parser dependency: `pnpm add -D tree-sitter-<language>`
 2. Update `src/lib/parser/language-registry.ts`
 3. Create query file: `src/lib/parser/queries/<language>.scm`
 4. Test with sample files

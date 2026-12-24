@@ -266,10 +266,10 @@ Files are tagged for easy filtering:
 
 ```bash
 # Run package manager strategy tests
-npm test -- __tests__/strategies/package-manager.test.ts
+pnpm test __tests__/strategies/package-manager.test.ts
 
 # Run all strategy tests
-npm test -- __tests__/strategies/
+pnpm test __tests__/strategies/
 ```
 
 ### Test Coverage

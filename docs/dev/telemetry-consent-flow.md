@@ -331,7 +331,7 @@ saveConfig(config);
 ### Running Tests
 
 ```bash
-npm test -- __tests__/lib/telemetry-consent.test.ts
+pnpm test __tests__/lib/telemetry-consent.test.ts
 ```
 
 All tests pass except one skipped (interactive prompt is tested manually).

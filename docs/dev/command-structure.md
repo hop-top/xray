@@ -435,9 +435,9 @@ Commands integrate with core xray services:
 
 **Running Tests:**
 ```bash
-npm test                           # Run all tests
-npm test -- chunked-renderer       # Test specific feature
-npm run test:coverage              # Coverage report
+pnpm test                           # Run all tests
+pnpm test chunked-renderer       # Test specific feature
+pnpm run test:coverage              # Coverage report
 ```
 
 ## Future Enhancements

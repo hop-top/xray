@@ -26,9 +26,9 @@ sudo apt-get install build-essential
 
 **Solution:**
 ```bash
-# Plain install must succeed: the root package.json overrides the grammars'
-# stale tree-sitter peer range, so no peer-dependency flag is needed.
-rm -rf node_modules && npm ci
+# In a source checkout, a plain install must succeed: pnpm-workspace.yaml
+# overrides the grammars' stale tree-sitter peer range, so no flag is needed.
+rm -rf node_modules && pnpm install --frozen-lockfile
 ```
 
 ### Missing tree-sitter Parsers
@@ -41,8 +41,8 @@ The tree-sitter parsers are included as dependencies. If you encounter missing p
 
 1. Clear node_modules and reinstall:
 ```bash
-rm -rf node_modules package-lock.json
-npm install
+rm -rf node_modules
+pnpm install --frozen-lockfile
 ```
 
 2. Check [supported languages](../../README.md#supported-languages) - Dart and Lua are currently unsupported due to version incompatibility.

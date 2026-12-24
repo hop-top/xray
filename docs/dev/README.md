@@ -154,7 +154,7 @@ When enabled (default), xray detects applicable strategies and automatically con
 
 ### Adding a New Language
 
-1. Install tree-sitter parser: `npm install tree-sitter-<lang>`
+1. Install tree-sitter parser: `pnpm add -D tree-sitter-<lang>`
 2. Update `src/lib/parser/language-registry.ts`
 3. Create query file in `src/lib/parser/queries/`
 4. Test with sample files
@@ -173,7 +173,7 @@ When enabled (default), xray detects applicable strategies and automatically con
 1. Edit relevant file in `docs/dev/`
 2. Verify accuracy against code
 3. Check cross-references
-4. Run `npm test` if documentation includes code examples
+4. Run `pnpm test` if documentation includes code examples
 5. Follow: [Contributing Guide](contributing.md)
 
 ## Testing
@@ -182,16 +182,16 @@ When enabled (default), xray detects applicable strategies and automatically con
 
 ```bash
 # All tests sequentially (recommended)
-npm test
+pnpm test
 
 # Specific test file
-npm test -- chunked-renderer
+pnpm test chunked-renderer
 
 # Watch mode
-npm test -- --watch
+pnpm test --watch
 
 # Coverage report
-npm run test:coverage
+pnpm run test:coverage
 ```
 
 ### Test Organization
@@ -207,16 +207,16 @@ npm run test:coverage
 ### Building
 
 ```bash
-npm run build
+pnpm run build
 # Output: dist/index.js
 ```
 
 ### Local Testing
 
 ```bash
-npm link              # Link for global use
+pnpm add -g .              # Link for global use
 xray map --help      # Test CLI
-npm unlink -g xray   # Unlink when done
+pnpm remove -g @hop-top/xray   # Unlink when done
 ```
 
 ### Publishing

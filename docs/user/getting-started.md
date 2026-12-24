@@ -18,16 +18,16 @@ Done! Move to the next section.
 ```bash
 git clone https://github.com/hop-top/xray.git xray
 cd xray
-npm ci
-npm run build
-npm link
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm add -g .
 ```
 
 **Note**: Requires Node.js 22.12+. Grammars ship prebuilt native binaries for common platforms; C++ build tools (build-essential on Linux, Xcode on macOS) are only needed where no prebuild matches.
 
 **C++ troubleshooting**:
 ```bash
-CXXFLAGS="-std=c++20" npm install
+CXXFLAGS="-std=c++20" pnpm install
 ```
 
 ### Verify Installation
