@@ -3,27 +3,28 @@
 overrides:
   tree-sitter: ^0.25.1
 
-# dependencies whose install scripts may run; the other tree-sitter grammars ship
-# prebuilt binaries
+# dependencies whose install scripts may run. The tree-sitter ones test their
+# prebuilt binary and compile when it does not load, as several do not on
+# linux-arm64.
 allowBuilds:
   better-sqlite3: true
   tree-sitter-kotlin: true
-  tree-sitter: false
-  tree-sitter-bash: false
-  tree-sitter-c: false
-  tree-sitter-c-sharp: false
+  tree-sitter: true
+  tree-sitter-bash: true
+  tree-sitter-c: true
+  tree-sitter-c-sharp: true
   tree-sitter-cli: false
-  tree-sitter-cpp: false
-  tree-sitter-elixir: false
-  tree-sitter-go: false
-  tree-sitter-haskell: false
-  tree-sitter-java: false
-  tree-sitter-javascript: false
-  tree-sitter-php: false
-  tree-sitter-python: false
-  tree-sitter-ruby: false
-  tree-sitter-rust: false
-  tree-sitter-scala: false
-  tree-sitter-swift: false
-  tree-sitter-typescript: false
+  tree-sitter-cpp: true
+  tree-sitter-elixir: true
+  tree-sitter-go: true
+  tree-sitter-haskell: true
+  tree-sitter-java: true
+  tree-sitter-javascript: true
+  tree-sitter-php: true
+  tree-sitter-python: true
+  tree-sitter-ruby: true
+  tree-sitter-rust: true
+  tree-sitter-scala: true
+  tree-sitter-swift: true
+  tree-sitter-typescript: true
   unrs-resolver: false
