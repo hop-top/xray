@@ -80,6 +80,8 @@ export function listEntries(dir: string): string[] {
   if (path.basename(dir) !== 'node_modules') return names;
   const out: string[] = [];
   for (const name of names) {
+    // package manager metadata (pnpm's .modules.yaml), never a strategy
+    if (name.startsWith('.')) continue;
     out.push(name);
     if (!name.startsWith('@')) continue;
     let inner: string[];

@@ -1,6 +1,8 @@
 // tests/strategy/loader.test.ts
-import { StrategyLoader } from '../../src/lib/strategy/loader';
+import { listEntries, StrategyLoader } from '../../src/lib/strategy/loader';
 import { Strategy } from '../../src/lib/strategy/types';
+import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 
 describe('StrategyLoader', () => {
@@ -31,6 +33,19 @@ describe('StrategyLoader', () => {
 
     const paths = loader.getStrategyPaths();
     expect(paths[0]).toBe(customPath);
+  });
+
+  it('skips package manager metadata files at the node_modules root', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'xray-loader-'));
+    try {
+      const modules = path.join(tmp, 'node_modules');
+      fs.mkdirSync(path.join(modules, 'xray-strategy-x'), { recursive: true });
+      fs.writeFileSync(path.join(modules, '.modules.yaml'), 'layoutVersion: 5\n');
+
+      expect(listEntries(modules)).toEqual(['xray-strategy-x']);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   describe('projectCode: false', () => {
