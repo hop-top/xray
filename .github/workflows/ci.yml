@@ -19,7 +19,7 @@ jobs:
         node: ['26', '22']
     steps:
       - uses: actions/checkout@v4.4.0
-      - uses: pnpm/action-setup@v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v4.4.0
         with:
           node-version: ${{ matrix.node }}
@@ -72,7 +72,7 @@ jobs:
       XRAY_TEST_SHARD: '${{ matrix.shard }}/2'
     steps:
       - uses: actions/checkout@v4.4.0
-      - uses: pnpm/action-setup@v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v4.4.0
         with:
           node-version: ${{ matrix.node }}
